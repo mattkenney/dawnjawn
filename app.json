@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "dawnjawn-scaffold",
-    "slug": "dawnjawn-scaffold",
+    "name": "Dawn Jawn",
+    "slug": "dawn-jawn",
+    "scheme": "dawnjawn",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,20 +11,54 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFE08A"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mattkenney.dawnjawn",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to dawn.",
+        "UIBackgroundModes": [
+          "fetch",
+          "processing"
+        ]
+      }
     },
     "android": {
+      "package": "com.mattkenney.dawnjawn",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFE08A"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "USE_EXACT_ALARM",
+        "RECEIVE_BOOT_COMPLETED",
+        "WAKE_LOCK"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to dawn."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#A0612B"
+        }
+      ],
+      "expo-background-task"
+    ]
   }
 }
