@@ -10,7 +10,7 @@ export const CHANNEL_ID = 'dawnjawn-alarms';
 
 export const DEFAULT_SETTINGS = {
   enabled: false,
-  offsetMinutes: -30,
+  offsetMinutes: 0,
   latitude: null,
   longitude: null,
   locationLabel: null,

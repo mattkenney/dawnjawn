@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="assets/icon.png" alt="Dawn Jawn icon" width="160" />
+</p>
+
 # Dawn Jawn
 
 A sunrise-relative alarm clock for iOS and Android, built with Expo / React Native.
 
-Set how many minutes before sunrise you want to wake up (default 30). Dawn Jawn uses your approximate location to compute the local sunrise each day and schedules a local notification at the alarm time. Every evening at 8:00 PM, it surfaces a notification showing tomorrow's alarm time so you know what to expect.
+Pick an offset from sunrise — negative to wake up before, positive to wake up after, or zero to wake up exactly at sunrise (the default). Dawn Jawn uses your approximate location to compute the local sunrise each day and schedules a local notification at the alarm time. Every evening at 8:00 PM, it surfaces a notification showing tomorrow's alarm time so you know what to expect.
 
 ## Features
 
@@ -14,10 +18,9 @@ Set how many minutes before sunrise you want to wake up (default 30). Dawn Jawn 
 
 ## Running locally
 
-Requires Node v24 (managed via `nvm`).
+Requires Node v24.
 
 ```sh
-nvm use 24
 npm install
 npm run ios       # or: npm run android
 ```

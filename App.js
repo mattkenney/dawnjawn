@@ -3,12 +3,12 @@ import {
   ActivityIndicator,
   Alert,
   Pressable,
-  SafeAreaView,
   StyleSheet,
   Switch,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import {
@@ -41,6 +41,14 @@ const OFFSET_MAX = 120;
 const OFFSET_STEP = 5;
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <DawnJawn />
+    </SafeAreaProvider>
+  );
+}
+
+function DawnJawn() {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
