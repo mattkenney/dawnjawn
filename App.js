@@ -59,6 +59,9 @@ function DawnJawn() {
       const loaded = await loadSettings();
       setSettings(loaded);
       setLoading(false);
+      if (loaded.enabled && loaded.latitude != null && loaded.longitude != null) {
+        rescheduleAll(loaded).catch(() => {});
+      }
     })();
   }, []);
 

@@ -17,7 +17,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.mattkenney.dawnjawn",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to dawn.",
+        "NSLocationWhenInUseUsageDescription": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to sunrise.",
         "UIBackgroundModes": [
           "fetch",
           "processing"
@@ -47,7 +47,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to dawn."
+          "locationWhenInUsePermission": "Dawn Jawn uses your approximate location to compute the local sunrise time so it can set your alarm relative to sunrise."
         }
       ],
       [

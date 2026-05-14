@@ -1,7 +1,9 @@
+import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SunCalc from 'suncalc';
+import * as DawnJawnAlarm from '../modules/dawn-jawn';
 
 export const STORAGE_KEY = 'dawnjawn.settings.v1';
 export const ALARM_ID = 'dawnjawn-sunrise-alarm';
@@ -116,9 +118,12 @@ export function formatClock(date) {
   return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
+const useNativeAlarm = Platform.OS === 'android' && DawnJawnAlarm.isAvailable;
+
 export async function cancelAll() {
   await Notifications.cancelScheduledNotificationAsync(ALARM_ID).catch(() => {});
   await Notifications.cancelScheduledNotificationAsync(PREVIEW_ID).catch(() => {});
+  if (useNativeAlarm) DawnJawnAlarm.cancelAlarm();
 }
 
 export async function rescheduleAll(settings) {
@@ -130,20 +135,27 @@ export async function rescheduleAll(settings) {
   const alarmAt = nextAlarmTime(now, settings.latitude, settings.longitude, settings.offsetMinutes);
   const previewAt = nextEveningPreview(now);
 
-  await Notifications.scheduleNotificationAsync({
-    identifier: ALARM_ID,
-    content: {
-      title: 'Dawn Jawn — rise and shine',
-      body: `It's ${describeOffset(settings.offsetMinutes)}.`,
-      sound: 'default',
-      priority: Notifications.AndroidNotificationPriority.MAX,
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DATE,
-      date: alarmAt,
-      channelId: CHANNEL_ID,
-    },
-  });
+  const alarmTitle = 'Dawn Jawn — rise and shine';
+  const alarmBody = `It's ${describeOffset(settings.offsetMinutes)}.`;
+
+  if (useNativeAlarm) {
+    DawnJawnAlarm.scheduleAlarm(alarmAt, alarmTitle, alarmBody);
+  } else {
+    await Notifications.scheduleNotificationAsync({
+      identifier: ALARM_ID,
+      content: {
+        title: alarmTitle,
+        body: alarmBody,
+        sound: 'default',
+        priority: Notifications.AndroidNotificationPriority.MAX,
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: alarmAt,
+        channelId: CHANNEL_ID,
+      },
+    });
+  }
 
   const previewAlarm = nextAlarmTime(previewAt, settings.latitude, settings.longitude, settings.offsetMinutes);
   await Notifications.scheduleNotificationAsync({
